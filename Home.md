@@ -4,7 +4,4 @@ Pack-d is a library written in [D Programming Language](http://dlang.org) for ma
 
 D standard library module `std.bitmanip` indeed allows to convert single values to binary data and vice-versa but does not provide any Reader/Writer primitives leaving to you reading (size of type) bytes manually. Although it is doable, it quickly bloats your code. Here Pack-d comes to help. It takes care of reading bytes from file or memory and automatically converts it among other things which will be described later.
 
- - [[Installation]]
- - [[Format Reference]]
- - [[`pack` and `unpack` functions]]
- - [[Writer and Reader]]
+Next: [[Installation]]
