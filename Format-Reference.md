@@ -62,4 +62,4 @@ __Examples__:
  - `i4xL` signed integer, 4 null bytes and unsigned long
  - `Sx` or `s` null terminated string
 
-Next: [[`pack` and `unpack` functions]]
+Next: [[`pack` and `unpack`]]
