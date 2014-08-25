@@ -1,6 +1,6 @@
 ## Reference
 
-Modules defined here implement Python's `struct` like wrappers. To use more lower level approach, use `BinaryReader` or `BinaryWriter` instead ([[Writer and Reader]]).
+Modules defined here implement Python's `struct` like wrappers. To use more imperative and generally more powerful approach, use `BinaryReader` or `BinaryWriter` instead ([[Writer and Reader]]), as format strings are not great solution for compilcated types and so on. They are still OK for smaller reads & writes though.
 
 All functions take optional (wrapped in `[` and `]`) `ByteOrder byteOrder` template parameter which defaults to `ByteOrder.Native`.
 Calling function with modified `ByteOrder` parameter changes default byte order which lasts until one of `<>@=` is found.
