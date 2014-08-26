@@ -26,4 +26,4 @@ Add dependency to your `project.json` file.
 }
 ```
 
-Next: [[Format Reference]]
+Next: [[Introduction]]
