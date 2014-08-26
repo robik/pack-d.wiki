@@ -1,6 +1,7 @@
 ## Table of Contents
 
-1. [[Installation]] 
-2. [[Format Reference]]
-3. [[`pack` and `unpack`]] 
-4. [[Writer and Reader]]
+1. [[Installation]]
+2. [[Introduction]]
+3. [[Format Reference]]
+4. [[`pack` and `unpack`]] 
+5. [[Writer and Reader]]
