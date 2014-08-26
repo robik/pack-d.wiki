@@ -1,8 +1,8 @@
 ## Format reference
 
-Most Pack-D functions use format strings to define types of arguments. Although D is a typed language and
-you may wonder why they are necessary, they are not. All types will be inferred, but format string casts arguments to specified types saving you all casts.
+This page describes format reference used by `binary.pack` and `binary.unpack` modules described in next chapter. Both modules are based on Python's `struct` module. For documentation on more imperative and generally more powerful approach see [[Writer and Reader]].
 
+Most Pack-D functions from `binary.pack` and `binary.unpack` use format strings to define types of arguments.
 Format strings used in general are very similar to [format strings used by Python's `struct` module](http://docs.python.org/2/library/struct.html#format-strings).
 
 ### Available modifier characters
@@ -45,13 +45,19 @@ uppercase letters represent unsigned types.
 
 Types with size `4/8` (`p` and `P`) depend on local machine architecture. On 32 bit architectures they occupy 4 bytes, on 64 bit architectures they occupy 8 bytes.
 
-Additionaly all type specifiers can be preceded by number of occurences.
-For example, `pack!"cc"('a', 'b')` is equivalent to `pack!"2c"('a', 'b')`.
-Note that behaviour is different with strings: if type specifier is preceded by
-a number and parameter is an array, `n` characters are packed.
-For example: `pack!"5c"("Hello World")` will pack only first 5 characters.
+Type specifiers can be prefixed with `*` to denote dynamic array. If omitted array elements will be written without length indicator or null terminator, which means reading such encoded data needs array length.
 
-When number appears in `unpack` format string, returned type is an static array. For example, type of `unpack!"6h"` is `short[6]`.
+```d
+ubyte[] bytes = pack!`*i`([1,2,3]);
+bytes.unpack!`*i` == tuple([1,2,3); // tuple(int[])
+```
+
+In `pack` family of functions type specifier can prefixed with number, meaning exactly number of elements will be written. If array is too small `RangeError` is thrown. In `unpack` family of functions prefixing type specifier with number denotes static array.
+
+```d
+ubyte[] bytes = pack!`i`([1,2,3]); // all elements written without length or terminator
+bytes.unpack!`3i` == tuple([1,2,3]); // tuple(int[3])
+```
 
 Character `x` have slighty different meaning depending if used in `pack` or `unpack` functions. When passed to `pack`, null byte is added to output. When passed to `unpack`, one byte is skipped from input data.
 
