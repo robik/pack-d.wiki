@@ -1,1 +1,1 @@
-[[Installation]] | [[Format Reference]] | [[`pack` and `unpack`]] | [[Writer and Reader]]
+[[Installation]] | [[Introduction]] | [[Format Reference]] | [[`pack` and `unpack`]] | [[Writer and Reader]]
