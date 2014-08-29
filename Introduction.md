@@ -1,4 +1,4 @@
-Pack-D library currently consists levels of API:
+Pack-D library currently consists of 2 levels of API:
 
 - __Writer and Reader__
 
